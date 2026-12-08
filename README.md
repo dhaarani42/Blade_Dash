@@ -10,15 +10,15 @@ Open `index.html` in a modern desktop browser. No build step, backend, or packag
 
 - **A / D** or **Left / Right** — Move
 - **W / Space / Up** — Jump
-- **Shift / K** or **Right mouse button** — Phase dash through foes for brief protection and a vulnerability window
-- **J / Z** or **Left mouse button** — Sword attack (hold to repeat)
+- **Shift / K** or **Right mouse button** — Phase dash
+- **J / Z** or **Left mouse button** — Sword attack
 - **Mouse aim** — Point toward a foe to set the attack or dash direction
 - **P / Esc** — Pause or resume
 - **M** — Toggle sound
 
 ## Combat
 
-Attacks deal damage to any foe within range; you do not need to dash before attacking. Hold the attack button to repeat strikes. A phase dash through a foe grants brief protection and reveals a short gold vulnerability window. Strike as the gold signal blooms for bonus damage and an immediate dash refresh. Dashing is optional for basic attacks, but helps you evade and defeat tougher foes faster.
+Enemies are guarded until you phase-dash through them. The dash crosses foes and grants brief protection; it also has a cooldown. A successful pass breaks the target's guard and reveals a short gold vulnerability window. Attack while the target is exposed and within range. A quick, perfectly timed strike deals bonus damage and immediately refreshes the dash.
 
 The Training Arena has four slower sentinels and introduces the combat loop without a timer. Clear it to unlock the Shattered Arena, which combines faster sentinels, rushers, lancers, moving arena shards, and a multi-hit Warden.
 

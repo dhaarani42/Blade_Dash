@@ -71,7 +71,6 @@
   let tutorialToast = "";
   let tutorialTimer = 0;
   let pointerWorld = { x: W / 2, y: FLOOR };
-  let mouseAttackHeld = false;
   let time = 0;
 
   function makePlayer() {
@@ -139,7 +138,7 @@
     shake = 0;
     hitStop = 0;
     tutorialTimer = 0;
-    tutorialToast = activeLevel === 1 ? "ATTACK TO HIT · DASH THROUGH FOR A PERFECT STRIKE" : "WATCH THE TELEGRAPH. USE THE SHIFT TO EVADE.";
+    tutorialToast = activeLevel === 1 ? "DASH THROUGH A GUARD — THEN STRIKE THE GOLD WINDOW" : "WATCH THE TELEGRAPH. USE THE SHIFT TO EVADE.";
     state = start ? "playing" : "menu";
     if (start) showPanel(null);
     $("level-value").textContent = level.name;
@@ -225,26 +224,23 @@
     sound(540, .09, "triangle", .028, 520);
     emit(player.x + player.facing * 28, player.y - 48, "#83f4ff", 5, 110, 2.4);
 
-    const candidates = enemies.filter((enemy) => enemy.alive &&
-      Math.abs(enemy.x - player.x) <= 136 && Math.abs(enemy.y - player.y) < 82);
-    candidates.sort((a, b) =>
-      Number(b.exposed > 0) - Number(a.exposed > 0) ||
-      Math.abs(a.x - player.x) - Math.abs(b.x - player.x));
+    const candidates = enemies.filter((enemy) => enemy.alive && enemy.exposed > 0 &&
+      Math.abs(enemy.x - player.x) <= 125 && Math.abs(enemy.y - player.y) < 82);
+    candidates.sort((a, b) => Math.abs(a.x - player.x) - Math.abs(b.x - player.x));
     const target = candidates[0];
     if (!target) {
-      setToast("STEP CLOSER TO ATTACK", .95);
+      const inReach = enemies.some((enemy) => enemy.alive && Math.abs(enemy.x - player.x) < 136 && Math.abs(enemy.y - player.y) < 82);
+      setToast(inReach ? "GUARD INTACT — DASH THROUGH" : "STEP CLOSER TO STRIKE", .95);
       return;
     }
 
     player.facing = Math.sign(target.x - player.x || player.facing);
-    const exposed = target.exposed > 0;
-    const perfect = exposed && target.exposed > target.exposedTotal - level.perfect;
+    const perfect = target.exposed > target.exposedTotal - level.perfect;
     const damage = perfect ? 2 : 1;
     target.hp -= damage;
     target.exposed = 0;
     target.hurtTime = .28;
     target.flash = .2;
-    target.attackPhase = "";
     combo += 1;
     bestCombo = Math.max(bestCombo, combo);
     const points = perfect ? 220 + combo * 25 : 120 + combo * 15;
@@ -258,8 +254,7 @@
       player.dashCooldown = 0;
       setToast("PERFECT TIMING — SHIFT RECHARGED", 1.1);
     } else {
-      setToast(target.hp > 0 ? `HIT — ${target.hp} ${exposed ? "EXPOSED " : ""}${target.hp === 1 ? "POINT" : "POINTS"} LEFT` :
-        (exposed ? "GUARD SHATTERED" : "HOSTILE DOWN"), .8);
+      setToast(target.hp > 0 ? `HIT — ${target.hp} GUARD ${target.hp === 1 ? "POINT" : "POINTS"} LEFT` : "GUARD SHATTERED", .8);
     }
 
     if (target.hp <= 0) {
@@ -432,9 +427,6 @@
     p.dashCooldown = Math.max(0, p.dashCooldown - dt);
     p.attackCooldown = Math.max(0, p.attackCooldown - dt);
     p.attackTime = Math.max(0, p.attackTime - dt);
-    if (p.attackCooldown <= 0 && (keys.has("j") || keys.has("z") || mouseAttackHeld)) {
-      beginAttack(mouseAttackHeld);
-    }
     p.invulnerable = Math.max(0, p.invulnerable - dt);
     p.hurtFlash = Math.max(0, p.hurtFlash - dt);
     p.dashTime = Math.max(0, p.dashTime - dt);
@@ -923,8 +915,8 @@
   function drawTutorial() {
     if (state !== "playing") return;
     const text = tutorialTimer > 0 ? tutorialToast :
-      activeLevel === 1 && defeated === 0 ? "ATTACK NEARBY FOES · DASH THROUGH FOR A PERFECT STRIKE" :
-      activeLevel === 1 && defeated > 0 && defeated < level.total ? "HOLD ATTACK TO REPEAT · DASH THROUGH FOR BONUS DAMAGE" :
+      activeLevel === 1 && defeated === 0 ? "DASH THROUGH AN ENEMY TO BREAK ITS GUARD" :
+      activeLevel === 1 && defeated > 0 && defeated < level.total ? "GOLD RING = VULNERABLE · ATTACK IN RANGE" :
       activeLevel === 2 ? "SHARDS HURT ON CONTACT · JUMP OR SHIFT THROUGH" : "";
     if (!text) return;
     ctx.save();
@@ -1017,23 +1009,15 @@
     else if (["j", "z"].includes(key)) beginAttack();
   });
   document.addEventListener("keyup", (event) => keys.delete(event.key.toLowerCase()));
-  window.addEventListener("blur", () => {
-    keys.clear();
-    mouseAttackHeld = false;
-  });
+  window.addEventListener("blur", () => keys.clear());
 
   canvas.addEventListener("pointermove", updatePointerPosition);
   canvas.addEventListener("pointerdown", (event) => {
     updatePointerPosition(event);
     if (event.button === 2) beginDash(true);
-    else if (event.button === 0) {
-      mouseAttackHeld = true;
-      beginAttack(true);
-    }
+    else if (event.button === 0) beginAttack(true);
     canvas.focus({ preventScroll: true });
   });
-  window.addEventListener("pointerup", () => { mouseAttackHeld = false; });
-  window.addEventListener("pointercancel", () => { mouseAttackHeld = false; });
   canvas.addEventListener("contextmenu", (event) => event.preventDefault());
 
   $("start-button").addEventListener("click", () => startGame(activeLevel));

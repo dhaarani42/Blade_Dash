@@ -43,14 +43,14 @@
         </div>
       </div>
       <div class="canvas-wrap">
-        <canvas id="game" width="1000" height="600" aria-label="Combat arena. Use A and D or arrow keys to move, W or Space to jump, Shift or K to dash, and J or Z to attack. Hold attack to repeat strikes."></canvas>
+        <canvas id="game" width="1000" height="600" aria-label="Combat arena. Use A and D or arrow keys to move, W or Space to jump, Shift or K to dash, and J or Z to attack."></canvas>
 
         <div class="screen screen-menu" id="menu-screen">
           <div class="menu-layout">
             <div class="menu-copy">
               <div class="eyebrow"><span class="eyebrow-line"></span> A COMBAT TRIAL IN TWO ACTS</div>
               <h1>VEYRA<span>:</span><br><em>EDGE OF MOTION</em></h1>
-              <p class="intro">In the ruins of a living arena, stillness is a weakness. Strike in reach. Dash through guards for a perfect opening.</p>
+              <p class="intro">In the ruins of a living arena, stillness is a weakness. Break the guard. Find the opening. Make every movement count.</p>
               <div class="menu-actions">
                 <button class="primary-button" id="start-button" type="button"><span>ENTER THE ARENA</span><b>↗</b></button>
                 <button class="text-button" id="how-button" type="button">HOW TO PLAY <span>＋</span></button>
@@ -64,7 +64,7 @@
               <button class="level-card locked" id="level-two-button" type="button" disabled>
                 <span class="level-number">02</span><span class="level-info"><b>SHATTERED ARENA</b><small>Earn access in the first trial</small></span><span class="level-status">LOCKED</span>
               </button>
-              <div class="side-note"><span class="note-icon">✳</span><span>Attack nearby foes to deal damage.<br>Dash <b>through</b> for a perfect strike.</span></div>
+              <div class="side-note"><span class="note-icon">✳</span><span>Dash <b>through</b> a guard to expose it.<br>Strike while the gold signal is bright.</span></div>
             </div>
           </div>
           <div class="menu-footer"><span>MOVE WITH INTENT</span><span>◈ &nbsp; TWO TRIALS. ONE EDGE.</span></div>
@@ -74,16 +74,16 @@
           <div class="modal-card help-card">
             <div class="modal-kicker">FIELD GUIDE <span> / VEYRA COMBAT SYSTEM</span></div>
             <h2>READ THE <em>RHYTHM.</em></h2>
-            <p class="modal-intro">Attack any foe in reach. A dash-through is optional, but opens a brief window for a stronger perfect strike.</p>
+            <p class="modal-intro">Every sentinel is guarded. Your dash is the key; your timing is the answer.</p>
             <div class="how-steps">
               <article><span class="step-index">01</span><div><h3>Close the distance</h3><p>Move and jump to line up with a foe. Watch for the orange attack tell.</p></div></article>
-              <article><span class="step-index cyan">02</span><div><h3>Attack to keep pressure</h3><p>Press or hold attack near a foe to land repeated hits. You do not need to dash first.</p></div></article>
-              <article><span class="step-index gold">03</span><div><h3>Dash for an advantage</h3><p>Dash through a foe for brief protection and a gold opening. Strike as it blooms for bonus damage and a dash reset.</p></div></article>
+              <article><span class="step-index cyan">02</span><div><h3>Shift through</h3><p>Dash across an enemy, not into its guard. The phase shift protects you and breaks its defence.</p></div></article>
+              <article><span class="step-index gold">03</span><div><h3>Strike the opening</h3><p>Attack in reach while the gold ring is lit. Strike as it blooms for a perfect hit and dash reset.</p></div></article>
             </div>
             <div class="control-grid">
               <div><kbd>A</kbd><kbd>D</kbd><span>MOVE</span></div><div><kbd>←</kbd><kbd>→</kbd><span>MOVE</span></div>
               <div><kbd>W</kbd><kbd>SPACE</kbd><span>JUMP</span></div><div><kbd>SHIFT</kbd><kbd>K</kbd><span>DASH</span></div>
-              <div><kbd>J</kbd><kbd>Z</kbd><span>ATTACK / HOLD TO REPEAT</span></div><div title="Hold left mouse button to attack; right mouse button dashes"><kbd>LMB</kbd><kbd>RMB</kbd><span>ATTACK / DASH</span></div>
+              <div><kbd>J</kbd><kbd>Z</kbd><span>ATTACK</span></div><div title="Left mouse button attacks; right mouse button dashes"><kbd>LMB</kbd><kbd>RMB</kbd><span>ATTACK / DASH</span></div>
               <div><kbd>P</kbd><kbd>ESC</kbd><span>PAUSE</span></div><div><kbd>M</kbd><span>SOUND</span></div>
             </div>
             <div class="modal-actions"><button class="primary-button" id="guide-start-button" type="button"><span>GOT IT — BEGIN</span><b>↗</b></button><button class="text-button" id="back-button" type="button">BACK</button></div>
@@ -127,7 +127,7 @@
           </div>
         </div>
       </div>
-      <div class="frame-bottom"><span id="tip-text">ATTACK NEARBY FOES · DASH THROUGH FOR A PERFECT, PROTECTED STRIKE.</span><span class="frame-coordinates">ARENA GRID &nbsp; <b>34° N / 08° E</b></span></div>
+      <div class="frame-bottom"><span id="tip-text">DASH THROUGH A GUARD, THEN STRIKE THE GOLD WINDOW.</span><span class="frame-coordinates">ARENA GRID &nbsp; <b>34° N / 08° E</b></span></div>
     </section>
     <footer class="page-footer"><span>VEYRA COMBAT SIMULATOR</span><span>NO TWO MOVES THE SAME.</span><span>© 2025 · ORIGINAL CANVAS GAME</span></footer>
   </main>
