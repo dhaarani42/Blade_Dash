@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b19">
+  <title>VEYRA: EDGE OF MOTION</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="masthead">
+      <a class="wordmark" href="#" aria-label="Veyra home"><span class="wordmark-mark">V</span><span>VEYRA <i> / </i> EDGE OF MOTION</span></a>
+      <div class="masthead-right">
+        <span class="edition">ARENA PROTOCOL <b>01</b></span>
+        <button class="icon-button sound-toggle" type="button" aria-label="Turn sound off" title="Toggle sound">
+          <span class="sound-icon" aria-hidden="true">♫</span><span class="sound-label">SOUND ON</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="game-frame" aria-label="Veyra game">
+      <div class="hud" id="hud" aria-live="polite">
+        <div class="hud-cluster health-cluster">
+          <div class="hud-label"><span>VITALS</span><b id="health-value">100</b></div>
+          <div class="meter health-meter"><span id="health-fill"></span></div>
+        </div>
+        <div class="hud-cluster">
+          <div class="hud-label"><span>RESONANCE</span><b id="score-value">0000</b></div>
+          <div class="hud-sub" id="combo-value">COMBO × 0</div>
+        </div>
+        <div class="hud-cluster">
+          <div class="hud-label"><span>PHASE SHIFT</span><b id="dash-value">READY</b></div>
+          <div class="meter dash-meter"><span id="dash-fill"></span></div>
+        </div>
+        <div class="hud-cluster progress-cluster">
+          <div class="hud-label"><span>HOSTILES LEFT</span><b id="enemy-value">4</b></div>
+          <div class="hud-sub" id="level-value">TRAINING ARENA · 0 / 4 CLEARED</div>
+        </div>
+        <div class="hud-actions">
+          <button type="button" class="hud-button" id="pause-button" aria-label="Pause game">Ⅱ <span>PAUSE</span></button>
+          <button type="button" class="hud-button" id="restart-button" aria-label="Restart level">↻ <span>RESTART</span></button>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="game" width="1000" height="600" aria-label="Combat arena. Use A and D or arrow keys to move, W or Space to jump, Shift or K to dash, and J or Z to attack. Hold attack to repeat strikes."></canvas>
+
+        <div class="screen screen-menu" id="menu-screen">
+          <div class="menu-layout">
+            <div class="menu-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span> A COMBAT TRIAL IN TWO ACTS</div>
+              <h1>VEYRA<span>:</span><br><em>EDGE OF MOTION</em></h1>
+              <p class="intro">In the ruins of a living arena, stillness is a weakness. Strike in reach. Dash through guards for a perfect opening.</p>
+              <div class="menu-actions">
+                <button class="primary-button" id="start-button" type="button"><span>ENTER THE ARENA</span><b>↗</b></button>
+                <button class="text-button" id="how-button" type="button">HOW TO PLAY <span>＋</span></button>
+              </div>
+            </div>
+            <div class="menu-side">
+              <div class="level-select-label"><span>YOUR TRIAL</span><span>01 — 02</span></div>
+              <button class="level-card selected" id="level-one-button" type="button">
+                <span class="level-number">01</span><span class="level-info"><b>TRAINING ARENA</b><small>Learn the rhythm · 4 opponents</small></span><span class="level-status">READY</span>
+              </button>
+              <button class="level-card locked" id="level-two-button" type="button" disabled>
+                <span class="level-number">02</span><span class="level-info"><b>SHATTERED ARENA</b><small>Earn access in the first trial</small></span><span class="level-status">LOCKED</span>
+              </button>
+              <div class="side-note"><span class="note-icon">✳</span><span>Attack nearby foes to deal damage.<br>Dash <b>through</b> for a perfect strike.</span></div>
+            </div>
+          </div>
+          <div class="menu-footer"><span>MOVE WITH INTENT</span><span>◈ &nbsp; TWO TRIALS. ONE EDGE.</span></div>
+        </div>
+
+        <div class="screen screen-help hidden" id="help-screen">
+          <div class="modal-card help-card">
+            <div class="modal-kicker">FIELD GUIDE <span> / VEYRA COMBAT SYSTEM</span></div>
+            <h2>READ THE <em>RHYTHM.</em></h2>
+            <p class="modal-intro">Attack any foe in reach. A dash-through is optional, but opens a brief window for a stronger perfect strike.</p>
+            <div class="how-steps">
+              <article><span class="step-index">01</span><div><h3>Close the distance</h3><p>Move and jump to line up with a foe. Watch for the orange attack tell.</p></div></article>
+              <article><span class="step-index cyan">02</span><div><h3>Attack to keep pressure</h3><p>Press or hold attack near a foe to land repeated hits. You do not need to dash first.</p></div></article>
+              <article><span class="step-index gold">03</span><div><h3>Dash for an advantage</h3><p>Dash through a foe for brief protection and a gold opening. Strike as it blooms for bonus damage and a dash reset.</p></div></article>
+            </div>
+            <div class="control-grid">
+              <div><kbd>A</kbd><kbd>D</kbd><span>MOVE</span></div><div><kbd>←</kbd><kbd>→</kbd><span>MOVE</span></div>
+              <div><kbd>W</kbd><kbd>SPACE</kbd><span>JUMP</span></div><div><kbd>SHIFT</kbd><kbd>K</kbd><span>DASH</span></div>
+              <div><kbd>J</kbd><kbd>Z</kbd><span>ATTACK / HOLD TO REPEAT</span></div><div title="Hold left mouse button to attack; right mouse button dashes"><kbd>LMB</kbd><kbd>RMB</kbd><span>ATTACK / DASH</span></div>
+              <div><kbd>P</kbd><kbd>ESC</kbd><span>PAUSE</span></div><div><kbd>M</kbd><span>SOUND</span></div>
+            </div>
+            <div class="modal-actions"><button class="primary-button" id="guide-start-button" type="button"><span>GOT IT — BEGIN</span><b>↗</b></button><button class="text-button" id="back-button" type="button">BACK</button></div>
+            <button type="button" class="close-button" id="help-close" aria-label="Close guide">×</button>
+          </div>
+        </div>
+
+        <div class="screen screen-message hidden" id="pause-screen">
+          <div class="modal-card compact-card">
+            <div class="modal-kicker">TRIAL SUSPENDED</div><h2>CATCH YOUR <em>BREATH.</em></h2>
+            <p class="modal-intro">Your timing is on hold. The arena waits.</p>
+            <div class="modal-actions"><button class="primary-button" id="resume-button" type="button"><span>RESUME TRIAL</span><b>▶</b></button><button class="text-button" id="pause-restart-button" type="button">RESTART LEVEL</button></div>
+            <button class="quiet-button" id="pause-menu-button" type="button">RETURN TO TITLE</button>
+          </div>
+        </div>
+
+        <div class="screen screen-message hidden" id="level-complete-screen">
+          <div class="modal-card compact-card">
+            <div class="modal-kicker">TRIAL COMPLETE <span> / 01</span></div><h2>THE EDGE IS <em>YOURS.</em></h2>
+            <p class="modal-intro">Training arena cleared. The shattered ring is calling.</p>
+            <div class="result-stats"><div><small>RESONANCE</small><b id="level-score">0</b></div><div><small>BEST COMBO</small><b id="level-combo">× 0</b></div><div><small>VITALS LEFT</small><b id="level-health">100%</b></div></div>
+            <div class="modal-actions"><button class="primary-button" id="continue-button" type="button"><span>ENTER SHATTERED ARENA</span><b>↗</b></button><button class="text-button" id="level-replay-button" type="button">REPLAY THIS TRIAL</button></div>
+          </div>
+        </div>
+
+        <div class="screen screen-message hidden" id="victory-screen">
+          <div class="modal-card compact-card">
+            <div class="modal-kicker">ALL TRIALS CLEARED <span> / PROTOCOL COMPLETE</span></div><h2>PERFECT <em>MOMENTUM.</em></h2>
+            <p class="modal-intro">The arena is silent. You have mastered the edge of motion.</p>
+            <div class="result-stats"><div><small>RESONANCE</small><b id="final-score">0</b></div><div><small>BEST COMBO</small><b id="final-combo">× 0</b></div><div><small>VITALS LEFT</small><b id="final-health">100%</b></div></div>
+            <div class="modal-actions"><button class="primary-button" id="play-again-button" type="button"><span>PLAY AGAIN</span><b>↻</b></button><button class="text-button" id="victory-menu-button" type="button">RETURN TO TITLE</button></div>
+          </div>
+        </div>
+
+        <div class="screen screen-message hidden" id="gameover-screen">
+          <div class="modal-card compact-card">
+            <div class="modal-kicker danger-kicker">VITALS DEPLETED</div><h2>THE ARENA <em>CLAIMS YOU.</em></h2>
+            <p class="modal-intro">A missed opening is a lesson. Reset your stance and try again.</p>
+            <div class="result-stats"><div><small>RESONANCE</small><b id="defeat-score">0</b></div><div><small>HOSTILES DOWN</small><b id="defeat-progress">0 / 4</b></div></div>
+            <div class="modal-actions"><button class="primary-button" id="retry-button" type="button"><span>RETRY LEVEL</span><b>↻</b></button><button class="text-button" id="defeat-menu-button" type="button">RETURN TO TITLE</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="frame-bottom"><span id="tip-text">ATTACK NEARBY FOES · DASH THROUGH FOR A PERFECT, PROTECTED STRIKE.</span><span class="frame-coordinates">ARENA GRID &nbsp; <b>34° N / 08° E</b></span></div>
+    </section>
+    <footer class="page-footer"><span>VEYRA COMBAT SIMULATOR</span><span>NO TWO MOVES THE SAME.</span><span>© 2025 · ORIGINAL CANVAS GAME</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
